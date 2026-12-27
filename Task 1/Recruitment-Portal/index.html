@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment Portal | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>HireFlow</h2>
+            </div>
+
+            <nav>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#applications">Applications</a>
+            </nav>
+        </aside>
+
+        <main>
+            <header>
+                <div class="header-title">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your recruitment overview.</p>
+                </div>
+
+                <div class="admin-profile">Admin profile</div>
+            </header>
+            <section class="overview-section" id="dashboard">
+                <h2>Dashboard overview</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>Total Applications</h3>
+                        <p id="total-applications">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pending</h3>
+                        <p id="pending-applications">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Open</h3>
+                        <p id="open-applications">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Closed</h3>
+                        <p id="closed-applications">0</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="applications-section" id="applications">
+                <h2>Recent Applications</h2>
+                <div id="loading-message" class="loading-container">
+                    <div class="loading-card">
+                        <div class="loading-icon">
+                            <span>H</span>
+                        </div>
+
+                        <h3>HireFlow</h3>
+                        <h2>Loading Applications</h2>
+
+                        <p>Please wait while we fetch your recruitment data.</p>
+
+                        <div class="loading-spinner"></div>
+
+                        <span class="loading-status">Connecting to server...</span>
+                    </div>
+                </div>
+                <p id="error-message" style="display: none;"></p>
+                <input type="text" id="search-input" placeholder="Search by Application ID or Role...">
+                <select id="status-filter">
+                    <option value="all">All Statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="open">Open</option>
+                    <option value="closed">Closed</option>
+                </select>
+                <select id="sort-filter">
+                    <option value="default">Default Order</option>
+                    <option value="id-asc">Application ID (A-Z)</option>
+                    <option value="id-desc">Application ID (Z-A)</option>
+
+                </select>
+                <table class="applications-table">
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Submitted Date</th>
+                            <th>Reviewer Role</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="applications-table-body">
+
+                    </tbody>
+                </table>
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button id="prev-btn" disabled>Previous</button>
+
+                    <span id="page-info">Page 1</span>
+
+                    <button id="next-btn">Next</button>
+                </div>
+                <p id="no-results" style="display: none;">
+                    No applications found.
+                </p>
+            </section>
+
+            <!-- Recruiter Review Modal -->
+            <div id="review-modal" class="review-modal" style="display: none;">
+                <div class="review-modal-content">
+                    <h2>Application Review</h2>
+                    <p><strong>Application ID:</strong> <span id="review-app-id"></span></p>
+                    <p><strong>Role:</strong> <span id="review-role"></span></p>
+                    <p><strong>Status:</strong> <span id="review-status"></span></p>
+                    <div class="status-update">
+                        <label for="new-status">Update Status:</label>
+
+                        <select id="new-status">
+                            <option value="pending">Pending</option>
+                            <option value="open">Open</option>
+                            <option value="closed">Closed</option>
+                        </select>
+
+                        <button id="update-status-btn">Update Status</button>
+                    </div>
+                    <p><strong>Submitted Date:</strong> <span id="review-date"></span></p>
+                    <p><strong>Reviewer Role:</strong> <span id="reviewer-role"></span></p>
+                    <button id="close-review-modal">Close</button>
+                </div>
+
+            </div>
+            <!-- Status Update Feedback Modal -->
+            <div id="status-feedback" class="status-feedback">
+                <div class="status-feedback-content">
+
+                    <div id="feedback-icon" class="feedback-icon">✓</div>
+
+                    <h2 id="feedback-title">Success!</h2>
+
+                    <p id="feedback-message">
+                        Application status updated successfully.
+                    </p>
+
+                    <button id="feedback-close">Continue</button>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

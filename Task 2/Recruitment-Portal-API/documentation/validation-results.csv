@@ -1,0 +1,10 @@
+Date,Method,Endpoint,Test Scenario,Expected Status,Actual Status,Result
+2026-12-15,GET,/api/applications,Fetch all applications,200,200,Passed
+2026-12-15,POST,/api/applications,Create new application,201,201,Passed
+2026-12-15,POST,/api/applications,Missing required fields,400,400,Passed
+2026-12-15,POST,/api/applications,Duplicate application ID,409,409,Passed
+2026-12-16,PATCH,/api/applications/APP-101/status,Update valid status,200,200,Passed
+2026-12-16,PATCH,/api/applications/APP-101/status,Missing status,400,400,Passed
+2026-12-16,PATCH,/api/applications/APP-999/status,Invalid application ID,404,404,Passed
+2026-12-16,PATCH,/api/applications/APP-101/status,Invalid status value,400,400,Passed
+2026-12-16,PATCH,/api/applications/APP-101/status,Valid status after validation,200,200,Passed

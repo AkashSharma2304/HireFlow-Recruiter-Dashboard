@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Valid fields accepted; date placeholder flagged,4 fields valid; 
+submitted_date is non-ISO,Pass,practice-data.csv row 1
+T02,Missing or empty input,,,,
+T03,Constraint violation,,,,

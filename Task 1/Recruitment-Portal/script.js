@@ -1,5 +1,5 @@
 
-fetch("http://localhost:5000/api/applications")
+fetch("https://hireflow-recruiter-dashboard.onrender.com/api/applications")
     .then(response => {
         if (!response.ok) {
             throw new Error("Failed to load application data.");
@@ -251,7 +251,7 @@ fetch("http://localhost:5000/api/applications")
             try {
 
                 const response = await fetch(
-                    `http://localhost:5000/api/applications/${selectedApplicationId}/status`,
+                    `https://hireflow-recruiter-dashboard.onrender.com/api/applications/${selectedApplicationId}/status`,
                     {
                         method: "PATCH",
                         headers: {
